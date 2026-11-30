@@ -10,28 +10,28 @@
 | OCR智能识别 | [smart-ocr](https://github.com/weizuo909/smart-ocr) |
 | PromptBook Studio | [promptbook-studio](https://github.com/weizuo909/promptbook-studio) |
 | TradingView | [tradingview-kb-tools](https://github.com/weizuo909/tradingview-kb-tools) |
+| WPS图片转浮动 | [wps-image-to-floating](https://github.com/weizuo909/wps-image-to-floating) |
 | WiFi速传 | [wifi-speed-transfer](https://github.com/weizuo909/wifi-speed-transfer) |
 | Windows更新卫士 | [windows-update-guard](https://github.com/weizuo909/windows-update-guard) |
+| 公益性捐赠扣除资格查询v1.0-未加密 | [public-welfare-donation-query](https://github.com/weizuo909/public-welfare-donation-query) |
+| 凑数大师 | [sum-combination-finder](https://github.com/weizuo909/sum-combination-finder) |
+| 屏幕录制工具 | [screen-recorder](https://github.com/weizuo909/screen-recorder) |
+| 批量转PDF | [batch-to-pdf](https://github.com/weizuo909/batch-to-pdf) |
+| 批量重命名工具 | [batch-file-renamer](https://github.com/weizuo909/batch-file-renamer) |
 | 版权钢印 | [copyright-watermark](https://github.com/weizuo909/copyright-watermark) |
+| 电子税务局导航 | [e-tax-navigation](https://github.com/weizuo909/e-tax-navigation) |
+| 税务知识问答助手 | [tax-qa-assistant](https://github.com/weizuo909/tax-qa-assistant) |
+| 考试环境一键配置工具 | [exam-environment-setup](https://github.com/weizuo909/exam-environment-setup) |
+| 订阅提醒 | [subscription-reminder](https://github.com/weizuo909/subscription-reminder) |
 | 随心看剧场 | [suixin-theatre](https://github.com/weizuo909/suixin-theatre) |
 
-## 仍在本合集维护入口的项目
+## 待拆分项目
 
-以下 14 个项目的独立仓库尚待创建，源码可继续从本合集访问。
+以下 4 个项目的独立仓库尚待创建，源码可继续从本合集访问。
 
-- [WPS图片转浮动](<WPS图片转浮动/>)
-- [公益性捐赠扣除资格查询v1.0-未加密](<公益性捐赠扣除资格查询v1.0-未加密/>)
-- [凑数大师](<凑数大师/>)
 - [压缩图片](<压缩图片/>)
 - [图片批量转 PDF](<图片批量转 PDF/>)
-- [屏幕录制工具](<屏幕录制工具/>)
-- [批量转PDF](<批量转PDF/>)
-- [批量重命名工具](<批量重命名工具/>)
 - [文字批量替换工具](<文字批量替换工具/>)
-- [电子税务局导航](<电子税务局导航/>)
-- [税务知识问答助手](<税务知识问答助手/>)
-- [考试环境一键配置工具](<考试环境一键配置工具/>)
-- [订阅提醒](<订阅提醒/>)
 - [运行环境预装](<运行环境预装/>)
 
 `Super_AI_Clipboard` 的上游 [ClipVista](https://github.com/onlyclxy/ClipVista) 尚未声明开源许可，衍生版待核实再分发授权。
