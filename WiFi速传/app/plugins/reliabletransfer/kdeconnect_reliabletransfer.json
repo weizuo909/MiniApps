@@ -1,0 +1,35 @@
+{
+    "$schema": "../kdeconnect.schema.json",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "WiFi速传 contributors"
+            }
+        ],
+        "Description": "Verified Windows-to-Windows transfer for files, screenshots, images and plain text",
+        "Description[zh_CN]": "在 Windows 定制版之间可靠传输文件、截图、图片和纯文字",
+        "EnabledByDefault": true,
+        "Icon": "folder-network",
+        "License": "GPL",
+        "Name": "Reliable transfer",
+        "Name[zh_CN]": "可靠传输"
+    },
+    "X-KdeConnect-OutgoingPacketType": [
+        "kdeconnect.reliable.offer",
+        "kdeconnect.reliable.accept",
+        "kdeconnect.reliable.progress",
+        "kdeconnect.reliable.complete",
+        "kdeconnect.reliable.verified",
+        "kdeconnect.reliable.cancel",
+        "kdeconnect.reliable.text"
+    ],
+    "X-KdeConnect-SupportedPacketType": [
+        "kdeconnect.reliable.offer",
+        "kdeconnect.reliable.accept",
+        "kdeconnect.reliable.progress",
+        "kdeconnect.reliable.complete",
+        "kdeconnect.reliable.verified",
+        "kdeconnect.reliable.cancel",
+        "kdeconnect.reliable.text"
+    ]
+}

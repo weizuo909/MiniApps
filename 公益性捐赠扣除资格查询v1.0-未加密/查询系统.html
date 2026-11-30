@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>公益性捐赠税前扣除资格在线查询</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.6}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+/* ====== Header 现代风格 ====== */
+.header{background:#fff;border-radius:16px;padding:24px 32px;margin-bottom:24px;border:1px solid #e8ecf1;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#667eea,#764ba2,#f093fb,#f5576c);background-size:300% 100%;animation:headerGlow 8s ease infinite}
+@keyframes headerGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.header-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.header-main{flex:1;min-width:0}
+.header h1{font-size:24px;font-weight:800;color:#1a1a2e;margin-bottom:6px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.header h1 .title-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:linear-gradient(135deg,#ff4757,#ee5a24);border-radius:10px;font-size:18px;color:#fff;flex-shrink:0}
+.header .subtitle{font-size:13px;color:#6b7280;font-weight:400}
+.header .update-info{font-size:12px;color:#9ca3af;margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
+.header .update-info span{display:inline-flex;align-items:center;gap:4px}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+#apiStatusBadge{margin-top:0!important}
+#shutdownArea{margin-top:0!important;display:none}
+@media(max-width:768px){.header-inner{flex-direction:column}.header-right{align-items:flex-start;width:100%}}
+.tabs{display:flex;gap:0;border-bottom:2px solid #e0e0e0;margin-bottom:20px}
+.tab-btn{padding:10px 24px;border:none;background:none;cursor:pointer;font-size:15px;color:#666;border-bottom:3px solid transparent;margin-bottom:-2px;transition:.2s}
+.tab-btn:hover{color:#1a73e8}.tab-btn.active{color:#1a73e8;border-bottom-color:#1a73e8;font-weight:600}
+.search-card{background:#fff;border-radius:12px;padding:28px;margin-bottom:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.form-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:14px;font-weight:600;color:#555}
+.form-group label .required{color:#e53935}
+.form-group input,.form-group select,.form-group textarea{padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;transition:border-color .2s;min-width:180px;background:#fafafa}
+.form-group textarea{min-height:200px;width:100%;font-family:inherit;line-height:1.8;resize:vertical}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#1a73e8;background:#fff;box-shadow:0 0 0 3px rgba(26,115,232,.1)}
+.btn-search{padding:10px 32px;background:linear-gradient(135deg,#1a73e8,#1565c0);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;transition:.2s;height:fit-content}
+.btn-search:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,115,232,.4)}
+.btn-search:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-primary{padding:9px 24px;background:linear-gradient(135deg,#43a047,#2e7d32);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(67,160,71,.4)}
+.btn-danger{padding:9px 24px;background:linear-gradient(135deg,#e53935,#c62828);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.btn-danger:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(229,57,53,.4)}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-outline{padding:8px 20px;background:#fff;color:#666;border:2px solid #ddd;border-radius:8px;font-size:14px;cursor:pointer;transition:.2s}
+.btn-outline:hover{border-color:#1a73e8;color:#1a73e8}
+.result-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.result-header h2{font-size:18px;color:#333}.result-count{color:#1a73e8;font-weight:700}.result-meta{font-size:13px;color:#888}
+.year-group{margin-bottom:20px}
+.year-header{display:flex;align-items:center;gap:10px;padding:10px 18px;background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-radius:8px;margin-bottom:10px;cursor:pointer;user-select:none}
+.year-header:hover{background:linear-gradient(135deg,#bbdefb,#90caf9)}
+.year-header .year-title{font-size:17px;font-weight:700;color:#0d47a1}
+.year-header .year-count{font-size:12px;background:#fff;color:#1565c0;padding:2px 10px;border-radius:12px;font-weight:600}
+.year-header .arrow{transition:transform .2s;margin-left:auto;color:#1565c0;font-weight:bold}
+.year-header.collapsed .arrow{transform:rotate(-90deg)}.year-body{display:block}
+.record-card{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);border-left:4px solid #42a5f5;transition:box-shadow .2s}
+.record-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.record-title{font-size:15px;font-weight:700;color:#1a73e8;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.record-title .badge{font-size:11px;padding:2px 8px;border-radius:10px;background:#e3f2fd;color:#1565c0;font-weight:600}
+.record-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:6px 20px}
+.field-item{display:flex;font-size:13px;padding:2px 0}
+.field-label{color:#777;min-width:76px;flex-shrink:0;font-weight:500}
+.field-value{color:#333;word-break:break-all}
+.field-value a{color:#1a73e8;text-decoration:none}.field-value a:hover{text-decoration:underline}
+.pagination{display:flex;justify-content:center;align-items:center;gap:6px;padding:20px 0;flex-wrap:wrap}
+.pagination button{padding:8px 14px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-size:14px;transition:.2s}
+.pagination button:hover:not(:disabled){border-color:#1a73e8;color:#1a73e8}
+.pagination button.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}.pagination .page-info{font-size:13px;color:#666;margin:0 8px}
+
+/* ====== 数据管理样式 ====== */
+.manage-section{margin-bottom:28px}
+.manage-section h3{font-size:17px;color:#333;margin-bottom:14px;padding-left:12px;border-left:4px solid #43a047;display:flex;align-items:center;gap:8px}
+.sub-section{background:#fafbfc;border:1px solid #e8eaed;border-radius:10px;padding:22px;margin-bottom:18px}
+.sub-section h4{font-size:15px;color:#444;margin-bottom:14px}
+.inline-form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.inline-form .form-group{margin-bottom:0}
+.table-wrapper{overflow-x:auto;margin-top:12px}
+table.data-table{width:100%;border-collapse:collapse;font-size:13px}
+table.data-table th{background:#f5f7fa;padding:10px 12px;text-align:left;font-weight:600;color:#555;border-bottom:2px solid #e0e0e0;white-space:nowrap}
+table.data-table td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+table.data-table tr:hover{background:#f8f9fa}
+table.data-table .actions{white-space:nowrap;text-align:right}
+.toast{position:fixed;top:20px;right:20px;padding:14px 24px;border-radius:10px;color:#fff;font-size:14px;font-weight:600;z-index:9999;animation:slideIn .3s ease;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.toast.success{background:linear-gradient(135deg,#43a047,#2e7d32)}
+.toast.error{background:linear-gradient(135deg,#e53935,#c62828)}
+.toast.info{background:linear-gradient(135deg,#1a73e8,#1565c0)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.parse-preview{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:14px;margin-top:12px;max-height:300px;overflow-y:auto}
+.parse-preview .parse-item{padding:4px 0;font-size:13px;border-bottom:1px dashed #eee;display:flex;gap:8px}
+.parse-preview .parse-num{color:#888;min-width:30px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:10px;padding:18px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.stat-card .stat-num{font-size:28px;font-weight:700;color:#1a73e8}
+.stat-card .stat-label{font-size:12px;color:#888;margin-top:4px}
+.log-list{font-size:12px;color:#666}
+.log-item{padding:8px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:10px}
+.log-time{color:#aaa;white-space:nowrap;min-width:140px}
+.log-action{font-weight:600;color:#555;min-width:100px}
+.log-detail{color:#777}
+.empty-state{text-align:center;padding:60px 20px;color:#999}.empty-state .icon{font-size:48px;margin-bottom:12px}
+.loading{text-align:center;padding:40px;color:#1a73e8}
+.spinner{display:inline-block;width:36px;height:36px;border:3px solid #e3f2fd;border-top-color:#1a73e8;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.source-panel{display:none}.source-panel.active{display:block}
+.source-filters{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.source-filters select{padding:8px 12px;border:2px solid #e0e0e0;border-radius:8px;font-size:13px}
+.source-filters span{font-size:13px;color:#888;align-self:center}
+.source-list .source-item{background:#fff;padding:12px 18px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:12px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.source-item .region-tag{background:#e3f2fd;color:#1565c0;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
+.source-item .source-title{flex:1;color:#333}
+.source-item .source-title a{color:#1a73e8;text-decoration:none}.source-item .source-title a:hover{text-decoration:underline}
+.source-item .no-link{color:#999;font-style:italic}
+.footer{text-align:center;padding:20px;color:#aaa;font-size:12px}
+.api-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:10px}
+.api-status.online{background:rgba(67,160,71,.15);color:#2e7d32}
+.api-status.offline{background:rgba(229,57,53,.15);color:#c62828}
+.api-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.api-dot.on{background:#43a047;box-shadow:0 0 4px #43a047}
+.api-dot.off{background:#e53935}
+@media(max-width:768px){.form-row{flex-direction:column}.form-group input,.form-group select{min-width:100%;width:100%}.record-fields{grid-template-columns:1fr}.search-card{padding:18px}.inline-form{flex-direction:column}.stats-grid{grid-template-columns:1fr 1fr}}
+/* ====== 来源网站模块 ====== */
+.website-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.website-card{background:#fafbfc;border:1px solid #e8ecf1;border-radius:12px;padding:16px;transition:.2s}
+.website-card:hover{border-color:#667eea;box-shadow:0 2px 12px rgba(102,126,234,.12)}
+.website-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.website-domain{font-family:'SF Mono',Consolas,monospace;font-size:13px;color:#555;background:#f0f2f5;padding:3px 8px;border-radius:6px;display:inline-block;text-decoration:none;transition:.2s}
+.website-domain:hover{background:#667eea;color:#fff;text-decoration:none}
+.website-name{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.website-homepage{font-size:12px;color:#667eea;word-break:break-all;margin-bottom:6px}
+.website-stats{display:flex;gap:12px;font-size:12px;color:#888}
+.website-stat-item{display:flex;align-items:center;gap:4px}
+.website-actions{margin-top:10px;display:flex;gap:6px}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:999;display:flex;align-items:center;justify-content:center}
+.modal-box{background:#fff;border-radius:16px;padding:24px;width:90%;max-width:500px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+
+<!-- 加载中 -->
+<div id="appLoading" style="text-align:center;padding:80px 20px">
+  <div class="spinner"></div>
+  <p style="margin-top:16px;color:#666">正在初始化系统...</p>
+</div>
+
+<div class="container" id="mainContainer" style="display:none">
+
+<div class="header">
+<div class="header-inner">
+<div class="header-main">
+<h1><span class="title-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>公益性捐赠税前扣除资格在线查询</h1>
+<div class="subtitle">全量离线版 · 覆盖全国各省市自治区 · 支持模糊搜索与多维度筛选</div>
+<div class="update-info" id="updateInfo"></div>
+</div>
+<div class="header-right">
+<div id="apiStatusBadge"></div>
+<div id="shutdownArea"><button class="btn-danger btn-sm" onclick="shutdownServer()" id="shutdownBtn">&#128293; 关闭服务并退出</button></div>
+</div>
+</div>
+</div>
+
+<div class="tabs" id="tabBar">
+<button class="tab-btn active" data-tab="search">&#128203; 资格查询</button>
+<button class="tab-btn" data-tab="sources">&#128196; 政策源文件</button>
+<button class="tab-btn" data-tab="websites">&#127760; 数据来源网站</button>
+<button class="tab-btn" data-tab="manage" id="tabManageBtn">&#128295; 数据管理</button>
+</div>
+
+<!-- ==================== Tab 1: 资格查询 ==================== -->
+<div id="searchPanel">
+<div class="search-card">
+<div class="form-row">
+<div class="form-group"><label><span class="required">*</span> 非盈利组织名称</label><input type="text" id="orgName" placeholder="必填，支持模糊搜索"></div>
+<div class="form-group"><label>地区</label><select id="region" onchange="onRegionChange()"><option value="">全部地区</option></select></div>
+<div class="form-group"><label>年度</label><select id="year"><option value="">全部年度</option></select></div>
+<button class="btn-search" id="searchBtn" onclick="doSearch()">查 询</button>
+</div>
+</div>
+<div id="resultArea"></div>
+</div>
+
+<!-- ==================== Tab 2: 政策源文件 ==================== -->
+<div id="sourcePanel" class="source-panel">
+<div class="search-card">
+<div class="source-filters">
+<div class="form-group" style="margin-bottom:0"><label>地区</label><select id="sourceRegionFilter" onchange="filterSources()"><option value="">全部地区</option></select></div>
+<div class="form-group" style="margin-bottom:0"><label>年度</label><select id="sourceYearFilter" onchange="filterSources()"><option value="">全部年度</option></select></div>
+<span id="sourceCount" style="font-size:13px;color:#888;"></span>
+</div>
+<div id="sourceList" class="source-list"></div>
+</div>
+</div>
+
+<!-- ==================== Tab 3: 数据来源网站 ==================== -->
+<div id="websitePanel" class="source-panel">
+<div class="search-card">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <h3 style="margin:0;font-size:16px">&#127760; 数据来源网站归集</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-primary btn-sm" onclick="extractWebsites()">&#128269; 从源文件提取网站</button>
+      <button class="btn-outline btn-sm" onclick="showAddWebsite()">&#10133; 添加来源网站</button>
+    </div>
+  </div>
+  <p style="font-size:13px;color:#888;margin-bottom:16px">自动从政策源文件的 URL 中提取域名，按网站分组展示。可标注网站名称和主页，方便后续数据采集。</p>
+  <div id="websiteList" class="website-grid"></div>
+</div>
+
+<!-- 编辑/添加网站弹窗 -->
+<div id="websiteModal" class="modal-overlay" style="display:none">
+  <div class="modal-box" style="max-width:520px">
+    <h3 id="websiteModalTitle" style="margin-bottom:16px">编辑来源网站</h3>
+    <input type="hidden" id="editWebsiteId">
+    <div class="form-group"><label>域名</label><input type="text" id="websiteDomain" placeholder="例: czj.sh.gov.cn" style="width:100%"></div>
+    <div class="form-group"><label>网站名称</label><input type="text" id="websiteName" placeholder="例: 上海市财政局" style="width:100%"></div>
+    <div class="form-group"><label>主页地址</label><input type="text" id="websiteHomepage" placeholder="例: https://czj.sh.gov.cn/" style="width:100%"></div>
+    <div class="form-group"><label>备注</label><textarea id="websiteNote" placeholder="可选备注信息" rows="2" style="width:100%;resize:vertical"></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-primary" onclick="saveWebsite()">保存</button>
+      <button class="btn-outline" onclick="closeWebsiteModal()">取消</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== Tab 4: 数据管理（API模式专属） ==================== -->
+<div id="managePanel" class="source-panel">
+
+  <!-- 概览统计 -->
+  <div class="search-card" id="statsCard">
+    <h3>&#128202; 数据概览</h3>
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card"><div class="stat-num" id="statRecords">-</div><div class="stat-label">资格记录总数</div></div>
+      <div class="stat-card"><div class="stat-num" id="statSources">-</div><div class="stat-label">政策源文件数</div></div>
+      <div class="stat-card"><div class="stat-num" id="statRegions">-</div><div class="stat-label">覆盖地区数</div></div>
+      <div class="stat-card"><div class="stat-num" id="statUpdated">-</div><div class="stat-label">最后更新时间</div></div>
+    </div>
+    <button class="btn-outline" onclick="loadStats()" style="margin-top:8px">&#128260; 刷新统计</button>
+    <div style="margin-top:20px">
+      <h4 style="margin-bottom:10px;font-size:14px;color:#666">&#128336; 最近操作日志</h4>
+      <div class="log-list" id="logList"><p style="color:#aaa">暂无操作记录</p></div>
+    </div>
+  </div>
+
+  <!-- 添加政策源文件 -->
+  <div class="sub-section">
+    <h4>&#128220; 添加政策源文件</h4>
+    <p style="font-size:13px;color:#888;margin-bottom:14px">当发现新的官方公告/名单时，先添加源文件，再批量导入关联的组织名单。</p>
+    <div class="inline-form">
+      <div class="form-group"><label>地区 <span class="required">*</span></label>
+        <input type="text" id="srcRegion" placeholder="如：全国 / 上海 / 北京" style="width:150px">
+      </div>
+      <div class="form-group"><label>公告标题 <span class="required">*</span></label>
+        <input type="text" id="srcTitle" placeholder="如：关于2025年度—2027年度公益性社会组织..." style="width:420px">
+      </div>
+      <div class="form-group"><label>原文链接</label>
+        <input type="text" id="srcUrl" placeholder="https://..." style="width:320px">
+      </div>
+      <button class="btn-primary" onclick="addSource()">&#10133; 添加源文件</button>
+    </div>
+    <div id="addSourceResult" style="margin-top:10px"></div>
+  </div>
+
+  <!-- 批量添加资格记录 -->
+  <div class="sub-section">
+    <h4>&#128203; 批量添加资格记录</h4>
+    <p style="font-size:13px;color:#888;margin-bottom:14px">从网页或文档复制组织名单，粘贴到下方文本框。系统自动识别组织名称。</p>
+    <div class="inline-form" style="margin-bottom:14px">
+      <div class="form-group"><label>关联源文件</label>
+        <select id="batchSourceId" style="width:300px"><option value="">（不关联）</option></select>
+      </div>
+      <div class="form-group"><label>地区</label>
+        <input type="text" id="batchRegion" placeholder="自动从源文件继承" style="width:130px">
+      </div>
+      <div class="form-group"><label>年度范围</label>
+        <input type="text" id="batchYearRange" placeholder="如：2024-2026 或 2025" style="width:120px">
+      </div>
+      <div class="form-group"><label>文件依据</label>
+        <input type="text" id="batchDocBasis" placeholder="自动从源文件继承" style="width:280px">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>粘贴组织名单 <span style="font-weight:400;color:#888">(每行一个，支持序号前缀)</span></label>
+      <textarea id="batchOrgText" placeholder="示例：
+1. 中国红十字基金会
+2、中华慈善总会
+3）北京师范大学教育基金会
+...&#10;&#10;支持从网页表格直接复制粘贴"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+      <button class="btn-primary" onclick="previewParse()">&#128269; 预览解析结果</button>
+      <button class="btn-primary" onclick="submitBatchAdd()" id="batchSubmitBtn">&#9989; 确认添加到数据库</button>
+      <span id="parseInfo" style="font-size:13px;color:#888"></span>
+    </div>
+    <div class="parse-preview" id="parsePreview" style="display:none">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:#555">解析预览（共 <span id="parseCount">0</span> 条）：</div>
+      <div id="parseList"></div>
+    </div>
+    <div id="batchResult" style="margin-top:10px"></div>
+  </div>
+
+  <!-- 记录管理 -->
+  <div class="sub-section">
+    <h4>&#128448; 记录管理</h4>
+    <div class="inline-form" style="margin-bottom:14px">
+      <div class="form-group"><label>搜索</label><input type="text" id="recKeyword" placeholder="组织名称/关键词" style="width:240px"></div>
+      <div class="form-group"><label>地区</label><select id="recRegionFilter"><option value="">全部</option></select></div>
+      <button class="btn-outline" onclick="loadRecords(1)">&#128269; 搜索</button>
+      <button class="btn-danger btn-sm" onclick="deleteSelected()" id="delSelBtn" disabled>&#128465; 删除选中</button>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table" id="recordsTable">
+        <thead><tr>
+          <th width="30"><input type="checkbox" id="checkAll" onchange="toggleCheckAll()"></th>
+          <th>ID</th><th>组织名称</th><th>地区</th><th>年度</th><th>名单名称</th><th>操作</th>
+        </tr></thead>
+        <tbody id="recordsBody"><tr><td colspan="7" style="text-align:center;padding:30px;color:#aaa">点击搜索加载记录</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="recPagination"></div>
+  </div>
+
+  <!-- 源文件管理列表 -->
+  <div class="sub-section">
+    <h4>&#128196; 源文件管理</h4>
+    <button class="btn-outline" onclick="loadSourceTable()" style="margin-bottom:12px">&#128260; 刷新列表</button>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>ID</th><th>地区</th><th>标题</th><th>链接</th><th>操作</th></tr></thead>
+        <tbody id="sourceTableBody"><tr><td colspan="6" style="text-align:center;padding:30px;color:#aaa">点击刷新</td></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end managePanel -->
+
+<div class="footer"><p>&copy; 公益性捐赠税前扣除资格查询系统</p></div>
+</div><!-- end container -->
+
+<script src="static/data.js"></script>
+<script>
+/* ================================================================
+   全局状态
+   ================================================================ */
+var API_MODE = false;       // 是否连接到后端API
+var API_BASE = '';          // API基础路径（同域则为空）
+var allSources = [];
+var recPage = 1;
+var recTotal = 0;
+var selectedRecIds = [];
+
+/* ================================================================
+   工具函数
+   ================================================================ */
+function esc(t) { if (!t) return ''; var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+/* ---- Toast 提示 ---- */
+function toast(msg, type) {
+    type = type || 'success';
+    var el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3500);
+}
+
+/* ---- API 封装（双模式） ---- */
+function api(method, path, data) {
+    if (!API_MODE) return Promise.reject(new Error('API离线'));
+    return fetch(API_BASE + path, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: data ? JSON.stringify(data) : undefined
+    }).then(function(r) { return r.json(); });
+}
+
+/* ---- 年度范围解析 ---- */
+function parseYearsFromText(text) {
+    if (!text) return [];
+    var years = [];
+    var m1 = text.match(/(\d{4})年度\s*[-—–~～]+\s*(\d{4})年度/g);
+    if (m1) m1.forEach(function(s) {
+        var p = s.match(/(\d{4})/g);
+        if (p && p.length === 2) for (var y = parseInt(p[0]); y <= parseInt(p[1]); y++) years.push(String(y));
+    });
+    var m2 = text.match(/(\d{4})\s*[-—–~～]+\s*(\d{4})年度/g);
+    if (m2) m2.forEach(function(s) {
+        var p = s.match(/(\d{4})/g);
+        if (p && p.length === 2) for (var y = parseInt(p[0]); y <= parseInt(p[1]); y++) years.push(String(y));
+    });
+    var m3 = text.match(/(\d{4})年度/g);
+    if (m3) m3.forEach(function(s) { var y = s.match(/(\d{4})/); if (y) years.push(y[1]); });
+    var uniq = [];
+    years.forEach(function(y) { if (uniq.indexOf(y) === -1) uniq.push(y); });
+    return uniq.sort();
+}
+
+
+/* ================================================================
+   启动流程：检测API → 选择模式 → 初始化
+   ================================================================ */
+function detectAPIMode(callback) {
+    // 尝试连接API（超时2秒）
+    var controller = new AbortController();
+    var timer = setTimeout(function() { controller.abort(); }, 2000);
+
+    fetch('/api/stats', { signal: controller.signal })
+        .then(function(res) {
+            clearTimeout(timer);
+            if (res.ok) {
+                res.json().then(function(d) {
+                    API_MODE = true;
+                    console.log('[INIT] API在线模式 - 后端已连接');
+                    callback(true, d);
+                }).catch(function() {
+                    callback(false, null);
+                });
+            } else {
+                callback(false, null);
+            }
+        })
+        .catch(function(e) {
+            clearTimeout(timer);
+            API_MODE = false;
+            console.log('[INIT] 静态离线模式 - 使用本地数据');
+            callback(false, null);
+        });
+}
+
+function showAPIBadge(online) {
+    var el = document.getElementById('apiStatusBadge');
+    var sd = document.getElementById('shutdownArea');
+    if (online) {
+        el.innerHTML = '<span class="api-status online"><span class="api-dot on"></span> 在线模式 (全功能可用)</span>';
+        sd.style.display = 'block';
+    } else {
+        el.innerHTML = '<span class="api-status offline"><span class="api-dot off"></span> 离线模式 (仅查询)</span>';
+        sd.style.display = 'none';
+    }
+}
+
+/* ---- 关闭服务 ---- */
+function shutdownServer() {
+    if (!confirm('确定要关闭服务吗？\n\n关闭后网页将无法使用数据管理功能，\n下次使用请重新双击「启动查询系统.vbs」。')) return;
+    var btn = document.getElementById('shutdownBtn');
+    btn.disabled = true; btn.textContent = '正在关闭...';
+    api('POST', '/api/shutdown').then(function(res) {
+        if (res.ok) {
+            document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#f0f2f5;color:#666;font-size:18px"><div>&#9989; 服务已关闭<br><br><span style="font-size:14px;color:#aaa">可关闭此页面</span></div></div>';
+            setTimeout(function() { window.close(); }, 2000);
+        } else {
+            btn.disabled = false; btn.textContent = '&#128293; 关闭服务并退出';
+            alert('关闭失败: ' + res.error);
+        }
+    }).catch(function() {
+        btn.disabled = false; btn.textContent = '&#128293; 关闭服务并退出';
+        alert('请求失败，服务可能已停止');
+    });
+}
+
+
+/* ================================================================
+   TAB 1: 资格查询（双模式兼容）
+   ================================================================ */
+
+function doSearch(p) {
+    if (typeof p === 'undefined') p = 1;
+    var n = document.getElementById('orgName').value.trim();
+    if (!n) { alert('请输入组织名称'); return; }
+    currentPage = p;
+
+    var b = document.getElementById('searchBtn'); b.disabled = true; b.textContent = '查询中...';
+    var rg = document.getElementById('region').value;
+    var yr = document.getElementById('year').value;
+
+    if (API_MODE) {
+        /* ---- API模式：走后端搜索 ---- */
+        var url = '/api/records?keyword=' + encodeURIComponent(n) + '&size=200&page=1';
+        if (rg) url += '&region=' + encodeURIComponent(rg);
+        if (yr) url += '&year=' + encodeURIComponent(yr);
+
+        api('GET', url).then(function(res) {
+            b.disabled = false; b.textContent = '查 询';
+            if (!res.ok || !res.data) { renderResults({ total: 0, grouped: {} }); return; }
+            var grouped = {};
+            res.data.forEach(function(r) {
+                var y = r.year || '\u672a\u77e5'; if (!grouped[y]) grouped[y] = []; grouped[y].push(r);
+            });
+            renderResults({ total: res.total, grouped: grouped });
+        }).catch(function(err) {
+            b.disabled = false; b.textContent = '查 询';
+            toast('搜索出错: ' + err.message, 'error');
+        });
+    } else {
+        /* ---- 静态模式：客户端过滤 ---- */
+        var keyword = n.toLowerCase();
+        var filtered = APP_DATA.records.filter(function(r) {
+            var nm = (r.org_name || '').toLowerCase().indexOf(keyword) !== -1;
+            var rm = !rg || r.region === rg;
+            var ym = !yr || String(r.year) === yr;
+            return nm && rm && ym;
+        });
+        var grouped = {};
+        filtered.forEach(function(r) { var y = r.year || '\u672a\u77e5'; if (!grouped[y]) grouped[y] = []; grouped[y].push(r); });
+        renderResults({ total: filtered.length, grouped: grouped });
+        b.disabled = false; b.textContent = '查 询';
+    }
+}
+
+function renderResults(d) {
+    var a = document.getElementById('resultArea');
+    if (!d.grouped || !Object.keys(d.grouped).length) {
+        a.innerHTML = '<div class="empty-state"><div class="icon">&#128269;</div><p>没有查询到相关结果</p></div>'; return;
+    }
+    var html = '<div class="result-header">';
+    html += '<h2>查询结果 <span class="result-count">' + d.total.toLocaleString() + '</span> 条 ';
+    html += '<span style="font-weight:400;font-size:14px;color:#888">(按年度分组)</span></h2></div>';
+
+    Object.keys(d.grouped).sort(function(a,b){return Number(b)-Number(a)}).forEach(function(yr) {
+        var rcs = d.grouped[yr];
+        html += '<div class="year-group">';
+        html += '<div class="year-header" onclick="toggleYear(this)">';
+        html += '<span class="year-title">&#128197; ' + yr + ' \u5e74\u5ea6</span>';
+        html += '<span class="year-count">' + rcs.length + ' \u6761\u8bb0\u5f55</span>';
+        html += '<span class="arrow">&#9660;</span></div><div class="year-body">';
+        rcs.forEach(function(rc) {
+            html += '<div class="record-card"><div class="record-title">' + esc(rc.org_name || '');
+            if (rc.region) html += '<span class="badge" style="background:#fff3e0;color:#e65100">' + esc(rc.region) + '</span>';
+            html += '</div><div class="record-fields">';
+            html += '<div class="field-item"><span class="field-label">\u5730\u533a\uff1a</span><span class="field-value">' + esc(rc.region || '-') + '</span></div>';
+            html += '<div class="field-item"><span class="field-label">\u5e74\u5ea6\uff1a</span><span class="field-value">' + (rc.year || '-') + '</span></div>';
+            html += '<div class="field-item"><span class="field-label">\u5e8f\u53f7\uff1a</span><span class="field-value">' + (rc.serial_no || '-') + '</span></div>';
+            html += '<div class="field-item"><span class="field-label">\u540d\u5355\u540d\u79f0\uff1a</span><span class="field-value">' + esc(rc.list_name || '-') + '</span></div>';
+            html += '<div class="field-item" style="grid-column:1/-1"><span class="field-label">\u6587\u4ef6\u4f9d\u636e\uff1a</span><span class="field-value">' + esc(rc.document_basis || '-') + '</span></div>';
+            if (rc.source_url) {
+                html += '<div class="field-item" style="grid-column:1/-1"><span class="field-label">\u539f\u59cb\u6587\u4ef6\uff1a</span>';
+                html += '<span class="field-value"><a href="' + esc(rc.source_url) + '" target="_blank">' + esc(rc.source_url) + '</a></span></div>';
+            }
+            html += '</div></div>';
+        });
+        html += '</div></div>';
+    });
+    a.innerHTML = html;
+}
+
+function toggleYear(h) { h.classList.toggle('collapsed'); var b = h.nextElementSibling; b.style.display = b.style.display === 'none' ? 'block' : 'none'; }
+
+function onRegionChange() {
+    var rg = document.getElementById('region').value;
+    var selY = document.getElementById('year'); var curY = selY.value;
+    var availYears = [];
+    if (API_MODE) {
+        // API模式下暂时用静态数据填充下拉（后续可改为调API获取该地区的年）
+        (APP_DATA.records || []).forEach(function(r) {
+            if (!rg || r.region === rg) { var y = String(r.year); if (y && y !== 'undefined' && availYears.indexOf(y) === -1) availYears.push(y); }
+        });
+    } else {
+        (APP_DATA.records || []).forEach(function(r) {
+            if (!rg || r.region === rg) { var y = String(r.year); if (y && y !== 'undefined' && availYears.indexOf(y) === -1) availYears.push(y); }
+        });
+    }
+    availYears.sort().reverse();
+    selY.innerHTML = '<option value="">\u5168\u90e8\u5e74\u5ea6</option>';
+    availYears.forEach(function(y) { var o = document.createElement('option'); o.value = y; o.textContent = y; if (y === curY) o.selected = true; selY.appendChild(o); });
+}
+
+
+/* ================================================================
+   TAB 2: 政策源文件（双模式兼容）
+   ================================================================ */
+
+function loadSources() {
+    if (API_MODE) {
+        api('GET', '/api/sources').then(function(res) {
+            if (!res.ok) return;
+            allSources = res.data || [];
+            allSources.forEach(function(s) { s._years = parseYearsFromText(s.title); });
+            buildSourceFilters();
+            filterSources();
+        });
+    } else {
+        allSources = APP_DATA.sources || [];
+        allSources.forEach(function(s) { s._years = parseYearsFromText(s.title); });
+        buildSourceFilters();
+        filterSources();
+    }
+}
+
+function buildSourceFilters() {
+    var srcRegions = [];
+    allSources.forEach(function(s) { if (s.region && srcRegions.indexOf(s.region) === -1) srcRegions.push(s.region); });
+    srcRegions.sort();
+    var selSR = document.getElementById('sourceRegionFilter');
+    selSR.innerHTML = '<option value="">\u5168\u90e8\u5730\u533a</option>';
+    srcRegions.forEach(function(r) { var o = document.createElement('option'); o.value = r; o.textContent = r; selSR.appendChild(o); });
+
+    var allYears = [];
+    allSources.forEach(function(s) { s._years.forEach(function(y) { if (allYears.indexOf(y) === -1) allYears.push(y); }); });
+    allYears.sort().reverse();
+    var selSY = document.getElementById('sourceYearFilter');
+    selSY.innerHTML = '<option value="">\u5168\u90e8\u5e74\u5ea6</option>';
+    allYears.forEach(function(y) { var o = document.createElement('option'); o.value = y; o.textContent = y + ' \u5e74'; selSY.appendChild(o); });
+}
+
+function filterSources() {
+    var rg = document.getElementById('sourceRegionFilter').value;
+    var yr = document.getElementById('sourceYearFilter').value;
+    var byRegion = allSources.filter(function(s) { return !rg || s.region === rg; });
+
+    var availYears = [];
+    byRegion.forEach(function(s) { s._years.forEach(function(y) { if (availYears.indexOf(y) === -1) availYears.push(y); }); });
+    availYears.sort().reverse();
+
+    var selSY = document.getElementById('sourceYearFilter'); var curY = selSY.value;
+    selSY.innerHTML = '<option value="">\u5168\u90e8\u5e74\u5ea6</option>';
+    availYears.forEach(function(y) { var o = document.createElement('option'); o.value = y; o.textContent = y + ' \u5e74'; if (y === curY) o.selected = true; selSY.appendChild(o); });
+    if (curY && !selSY.value) yr = '';
+
+    var fl = byRegion.filter(function(s) { if (!yr) return true; return s._years.indexOf(yr) !== -1; });
+
+    document.getElementById('sourceCount').textContent = '\u5171 ' + fl.length + ' \u6761';
+    var html = '';
+    fl.forEach(function(s) {
+        var lp = s.url ? '<a href="' + esc(s.url) + '" target="_blank">' + esc(s.title) + '</a>' : '<span class="no-link">' + esc(s.title) + '</span>';
+        html += '<div class="source-item"><span class="region-tag">' + esc(s.region) + '</span><span class="source-title">' + lp + '</span></div>';
+    });
+    document.getElementById('sourceList').innerHTML = html || '<div class="empty-state"><p>\u6682\u65e0\u6570\u636e</p></div>';
+}
+
+
+/* ================================================================
+   TAB 3: 数据管理（仅API模式）
+   ================================================================ */
+
+/* ---- 统计概览 ---- */
+function loadStats() {
+    if (!API_MODE) return;
+    api('GET', '/api/stats').then(function(res) {
+        if (!res.ok) { toast('\u52a0\u8f7d\u7edf\u8ba1\u5931\u8d25', 'error'); return; }
+        var d = res.data;
+        document.getElementById('statRecords').textContent = d.total_records ? d.total_records.toLocaleString() : '-';
+        document.getElementById('statSources').textContent = d.total_sources || 0;
+        document.getElementById('statRegions').textContent = d.regions ? d.regions.length : 0;
+        document.getElementById('statUpdated').textContent = d.db_updated_at ? d.db_updated_at.split(' ')[0] : '-';
+        var logEl = document.getElementById('logList');
+        if (d.recent_logs && d.recent_logs.length) {
+            var lh = '';
+            d.recent_logs.forEach(function(l) {
+                lh += '<div class="log-item"><span class="log-time">' + (l.created_at || '') + '</span>';
+                lh += '<span class="log-action">' + esc(l.action || '') + '</span>';
+                lh += '<span class="log-detail">' + esc(l.detail || '') + '</span></div>';
+            });
+            logEl.innerHTML = lh;
+        } else { logEl.innerHTML = '<p style="color:#aaa">\u6682\u65e0\u64cd\u4f5b\u8bb0\u5f55</p>'; }
+        var rf = document.getElementById('recRegionFilter'); var cv = rf.value;
+        rf.innerHTML = '<option value="">\u5168\u90e8</option>';
+        (d.regions || []).forEach(function(r) { var o = document.createElement('option'); o.value = r; o.textContent = r; if (r === cv) o.selected = true; rf.appendChild(o); });
+    });
+}
+
+/* ---- 添加源文件 ---- */
+function addSource() {
+    if (!API_MODE) { toast('\u9700\u8981\u5728\u7ebf\u6a21\u5f0f\u624d\u80fd\u64cd\u4f5c', 'error'); return; }
+    var region = document.getElementById('srcRegion').value.trim();
+    var title = document.getElementById('srcTitle').value.trim();
+    var url = document.getElementById('srcUrl').value.trim();
+    if (!region) { toast('\u8bf7\u586b\u5199\u5730\u533a', 'error'); return; }
+    if (!title) { toast('\u8bf7\u586b\u5199\u516c\u544a\u6807\u9898', 'error'); return; }
+    api('POST', '/api/sources', { region: region, title: title, url: url }).then(function(res) {
+        if (res.ok) {
+            toast('\u2705 \u6e90\u6587\u4ef6\u5df2\u6dfb\u52a0 (ID: ' + res.id + ')', 'success');
+            document.getElementById('srcRegion').value = ''; document.getElementById('srcTitle').value = ''; document.getElementById('srcUrl').value = '';
+            loadSourceSelect(); loadSourceTable(); loadStats();
+            document.getElementById('addSourceResult').innerHTML =
+                '<p style="font-size:13px;color:#43a047;margin-top:8px">\u2705 \u5df2\u6dfb\u52a0\uff01\u73b0\u5728\u53ef\u4ee5\u5728\u4e0b\u65b9\u300c\u6279\u91cf\u6dfb\u52a0\u8d44\u683c\u8bb0\u5f55\u300d\u4e2d\u7c98\u8d34\u8be5\u6587\u4ef6\u7684\u7ec4\u7ec7\u540d\u5355\u4e86</p>';
+        } else { toast('\u274c \u6dfb\u52a0\u5931\u8d25: ' + res.error, 'error'); }
+    });
+}
+
+/* ---- 批量添加记录 ---- */
+function loadSourceSelect() {
+    if (!API_MODE) return;
+    api('GET', '/api/sources').then(function(res) {
+        if (!res.ok) return;
+        var sel = document.getElementById('batchSourceId'); var cv = sel.value;
+        sel.innerHTML = '<option value="">\uff08\u4e0d\u5173\u8054\uff09</option>';
+        (res.data || []).forEach(function(s) {
+            var o = document.createElement('option'); o.value = s.id;
+            o.textContent = '[' + s.region + '] ' + (s.title.length > 50 ? s.title.substring(0, 50) + '...' : s.title);
+            if (String(s.id) === cv) o.selected = true; sel.appendChild(o);
+        });
+    });
+}
+
+function previewParse() {
+    var raw = document.getElementById('batchOrgText').value;
+    if (!raw.trim()) { toast('\u8bf7\u5148\u7c98\u8d34\u7ec4\u7ec7\u540d\u5355', 'error'); return; }
+    api('POST', '/api/parse-text', { text: raw }).then(function(res) {
+        if (!res.ok) { toast('\u89e3\u6790\u5931\u8d25', 'error'); return; }
+        var names = res.data || [];
+        document.getElementById('parseCount').textContent = names.length;
+        document.getElementById('parseInfo').textContent = '\u8bc6\u522b\u5230 ' + names.length + ' \u4e2a\u7ec4\u7ec7\u540d\u79f0';
+        var listHtml = '';
+        names.forEach(function(n, i) { listHtml += '<div class="parse-item"><span class="parse-num">' + (i+1) + '.</span><span>' + esc(n) + '</span></div>'; });
+        document.getElementById('parseList').innerHTML = listHtml;
+        document.getElementById('parsePreview').style.display = 'block';
+    });
+}
+
+function submitBatchAdd() {
+    if (!API_MODE) return;
+    var raw = document.getElementById('batchOrgText').value;
+    if (!raw.trim()) { toast('\u8bf7\u5148\u7c98\u8d34\u7ec4\u7ec7\u540d\u5355', 'error'); return; }
+    var source_id = document.getElementById('batchSourceId').value;
+    var region = document.getElementById('batchRegion').value.trim();
+    var year_range = document.getElementById('batchYearRange').value.trim();
+    var doc_basis = document.getElementById('batchDocBasis').value.trim();
+
+    api('POST', '/api/parse-text', { text: raw }).then(function(res) {
+        if (!res.ok || !res.data || !res.data.length) { toast('\u672a\u80fd\u89e3\u6790\u51fa\u6709\u6548\u7ec4\u7ec7\u540d', 'error'); return; }
+        var records = res.data.map(function(name) {
+            var rec = { org_name: name };
+            if (region) rec.region = region;
+            if (year_range) rec.year_range = year_range;
+            if (doc_basis) rec.document_basis = doc_basis;
+            return rec;
+        });
+        var payload = { records: records };
+        if (source_id) payload.source_id = parseInt(source_id);
+        if (!confirm('\u786e\u8ba4\u6dfb\u52a0 ' + records.length + ' \u6761\u8bb0\u5f55?\n(\u91cd\u590d\u7684\u4f1a\u81ea\u52a8\u8df3\u8fc7)')) return;
+
+        var btn = document.getElementById('batchSubmitBtn'); btn.disabled = true; btn.textContent = '\u63d0\u4ea4\u4e2d...';
+
+        api('POST', '/api/records/batch-add', payload).then(function(r) {
+            btn.disabled = false; btn.textContent = '&#9989; \u786e\u8ba4\u6dfb\u52a0\u5230\u6570\u636e\u5e93';
+            if (r.ok) {
+                var msg = '\u2705 \u6210\u529f\u6dfb\u52a0 ' + r.added + ' \u6761';
+                if (r.skipped) msg += '\uff0c\u8df3\u8fc7\u91cd\u590d ' + r.skipped + ' \u6761';
+                toast(msg, 'success');
+                document.getElementById('batchResult').innerHTML =
+                    '<p style="font-size:13px;color:#43a047;padding:10px;background:#e8f5e9;border-radius:8px">' + msg +
+                    '<br><span style="color:#888;font-size:12px">\u63d0\u793a\uff1a\u9875\u9762\u6570\u636e\u5c06\u5728\u4e0b\u6b21\u6253\u5f00\u65f6\u66f4\u65b0</span></p>';
+                loadStats();
+            } else { toast('\u274c \u5931\u8d25: ' + r.error, 'error'); }
+        });
+    });
+}
+
+/* ---- 记录管理 ---- */
+function loadRecords(page) {
+    if (!API_MODE) return;
+    recPage = page || 1;
+    var kw = document.getElementById('recKeyword').value.trim();
+    var rg = document.getElementById('recRegionFilter').value;
+    var url = '/api/records?page=' + recPage + '&size=30';
+    if (kw) url += '&keyword=' + encodeURIComponent(kw);
+    if (rg) url += '&region=' + encodeURIComponent(rg);
+    api('GET', url).then(function(res) {
+        if (!res.ok) return;
+        recTotal = res.total; var rows = res.data || []; var html = '';
+        rows.forEach(function(r) {
+            html += '<tr><td><input type="checkbox" class="rec-cb" value="' + r.id + '" onchange="updateDelBtn()"></td>';
+            html += '<td>' + r.id + '</td><td><strong>' + esc(r.org_name) + '</strong></td>';
+            html += '<td>' + esc(r.region || '-') + '</td><td>' + (r.year || '-') + '</td>';
+            html += '<td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(r.list_name || '') + '">' + esc(r.list_name || '-') + '</td>';
+            html += '<td class="actions"><button class="btn-danger btn-sm" onclick="deleteRecord(' + r.id + ')">\u5220\u9664</button></td></tr>';
+        });
+        if (!html) html = '<tr><td colspan="7" style="text-align:center;padding:30px;color:#aaa">\u6ca1\u6709\u5339\u914d\u7684\u8bb0\u5f55</td></tr>';
+        document.getElementById('recordsBody').innerHTML = html;
+        renderPagination(recPage, res.pages || 1, 'recPagination', loadRecords);
+    });
+}
+
+function deleteRecord(id) {
+    if (!confirm('\u786e\u5b9a\u5220\u9664\u8fd9\u6761\u8bb0\u5f55\u5417? (ID: ' + id + ')')) return;
+    api('DELETE', '/api/records/' + id).then(function(res) {
+        if (res.ok) { toast('\u5df2\u5220\u9664', 'info'); loadRecords(recPage); loadStats(); }
+        else toast('\u5220\u9664\u5931\u8d25: ' + res.error, 'error');
+    });
+}
+
+function toggleCheckAll() { var c = document.getElementById('checkAll').checked; document.querySelectorAll('.rec-cb').forEach(function(cb) { cb.checked = c; }); updateDelBtn(); }
+
+function updateDelBtn() {
+    selectedRecIds = [];
+    document.querySelectorAll('.rec-cb:checked').forEach(function(cb) { selectedRecIds.push(parseInt(cb.value)); });
+    document.getElementById('delSelBtn').disabled = selectedRecIds.length === 0;
+}
+
+function deleteSelected() {
+    if (!selectedRecIds.length) return;
+    if (!confirm('\u786e\u5b9a\u5220\u9664\u9009\u4e2d\u7684 ' + selectedRecIds.length + ' \u6761\u8bb0\u5f55\u5417?')) return;
+    api('POST', '/api/records/batch-delete', { ids: selectedRecIds }).then(function(res) {
+        if (res.ok) { toast('\u5df2\u5220\u9664 ' + res.deleted + ' \u6761', 'info'); loadRecords(recPage); loadStats(); }
+        else toast('\u5220\u9664\u5931\u8d25: ' + res.error, 'error');
+    });
+}
+
+/* ---- 源文件管理表 ---- */
+function loadSourceTable() {
+    if (!API_MODE) return;
+    api('GET', '/api/sources').then(function(res) {
+        if (!res.ok) return; var rows = res.data || []; var html = '';
+        rows.forEach(function(s, idx) {
+            html += '<tr><td style="text-align:center;color:#999;font-size:12px">' + (idx + 1) + '</td><td>' + s.id + '</td><td>' + esc(s.region) + '</td>';
+            html += '<td title="' + esc(s.title) + '">' + esc((s.title||'').length > 60 ? s.title.substring(0,60)+'...' : s.title) + '</td>';
+            html += '<td>' + (s.url ? '<a href="'+esc(s.url)+'" target="_blank" style="font-size:12px">\u94fe\u63a5</a>' : '-') + '</td>';
+            html += '<td class="actions">';
+            html += '<button class="btn-outline btn-sm" onclick="editSource('+s+',\''
+                +esc(s.region).replace(/'/g,"\\'")+'\',\''
+                +esc(s.title).replace(/'/g,"\\'")+'\',\''
+                +esc(s.url||'').replace(/'/g,"\\\\'")+'\')">\u7f16\u8f91</button> ';
+            html += '<button class="btn-danger btn-sm" onclick="deleteSource(' + s.id + ')">\u5220\u9664</button></td></tr>';
+        });
+        if (!html) html = '<tr><td colspan="6" style="text-align:center;padding:30px;color:#aaa">\u6682\u65e0\u6570\u636e</td></tr>';
+        document.getElementById('sourceTableBody').innerHTML = html;
+    });
+}
+
+function editSource(id, region, title, url) {
+    var newTitle = prompt('\u7f16\u8f91\u6807\u9898:', title);
+    if (newTitle === null) return;
+    var newRegion = prompt('\u7f16\u8f91\u5730\u533a:', region);
+    if (newRegion === null) return;
+    var newUrl = prompt('\u7f16\u8f91\u94fe\u63a5\uff08\u7559\u7a7a\u4fdd\u6301\u4e0d\u53d8\uff09:', url) || '';
+    api('PUT', '/api/sources/' + id, { region: newRegion.trim(), title: newTitle.trim(), url: newUrl.trim() }).then(function(res) {
+        if (res.ok) { toast('\u5df2\u66f4\u65b0', 'success'); loadSourceTable(); }
+        else toast('\u66f4\u65b0\u5931\u8d25: ' + res.error, 'error');
+    });
+}
+
+function deleteSource(id) {
+    if (!confirm('\u786e\u5b9a\u5220\u9664\u8fd9\u4e2a\u6e90\u6587\u4ef6\u5417?')) return;
+    api('DELETE', '/api/sources/' + id).then(function(res) {
+        if (res.ok) { toast('\u5df2\u5220\u9664', 'info'); loadSourceTable(); loadSourceSelect(); loadStats(); }
+        else toast('\u5220\u9664\u5931\u8d25: ' + res.error, 'error');
+    });
+}
+
+
+/* ====== 数据来源网站模块 ====== */
+var allWebsites = [];
+
+function loadWebsites() {
+    if (!API_MODE) return;
+    api('GET', '/api/websites').then(function(res) {
+        if (!res.ok) return;
+        allWebsites = res.data || [];
+        renderWebsiteGrid(allWebsites);
+    });
+}
+
+function renderWebsiteGrid(list) {
+    var el = document.getElementById('websiteList');
+    if (!list.length) {
+        el.innerHTML = '<div style="text-align:center;padding:40px;color:#aaa;font-size:14px">&#128193; 暂无来源网站数据<br><span style="font-size:12px">点击「从源文件提取网站」自动归集</span></div>';
+        return;
+    }
+    var html = '';
+    list.forEach(function(w, idx) {
+        var linkUrl = (w.homepage && w.homepage.startsWith('http')) ? w.homepage : ('https://' + w.domain);
+        html += '<div class="website-card">';
+        html += '<div class="website-card-header"><a href="' + esc(linkUrl) + '" target="_blank" class="website-domain" title="点击访问 ' + esc(w.domain) + '">' + esc(w.domain) + ' &#8599;</a>';
+        html += '<span style="font-size:11px;color:#aaa">#' + (idx+1) + '</span></div>';
+        html += '<div class="website-name">' + (w.name ? esc(w.name) : '<span style="color:#bbb;font-weight:400">未命名</span>') + '</div>';
+        if (w.homepage && w.homepage !== linkUrl) html += '<div class="website-homepage"><a href="' + esc(w.homepage) + '" target="_blank">' + esc(w.homepage) + '</a></div>';
+        if (w.note) html += '<div style="font-size:12px;color:#888;margin-bottom:6px">' + esc(w.note) + '</div>';
+        html += '<div class="website-stats">';
+        html += '<span class="website-stat-item">&#128196; ' + (w.source_count||0) + ' 个源文件</span>';
+        html += '<span class="website-stat-item">&#127760; ' + (w.region_count||0) + ' 个地区</span>';
+        html += '</div>';
+        html += '<div class="website-actions">';
+        html += '<button class="btn-outline btn-sm" onclick="editWebsite(' + w.id + ')">编辑</button> ';
+        html += '<button class="btn-danger btn-sm" onclick="deleteWebsite(' + w.id + ')">删除</button>';
+        html += '</div></div>';
+    });
+    el.innerHTML = html;
+}
+
+function extractWebsites() {
+    toast('正在从源文件中提取网站域名...', 'info');
+    api('POST', '/api/websites/extract').then(function(res) {
+        if (res.ok) {
+            toast('提取完成！发现 ' + (res.extracted || 0) + ' 个来源网站', 'success');
+            loadWebsites();
+        } else {
+            toast('提取失败: ' + res.error, 'error');
+        }
+    });
+}
+
+function showAddWebsite() {
+    document.getElementById('websiteModalTitle').textContent = '添加来源网站';
+    document.getElementById('editWebsiteId').value = '';
+    document.getElementById('websiteDomain').value = '';
+    document.getElementById('websiteName').value = '';
+    document.getElementById('websiteHomepage').value = '';
+    document.getElementById('websiteNote').value = '';
+    document.getElementById('websiteModal').style.display = 'flex';
+}
+
+function editWebsite(id) {
+    var w = allWebsites.find(function(x) { return x.id === id; });
+    if (!w) return;
+    document.getElementById('websiteModalTitle').textContent = '编辑来源网站';
+    document.getElementById('editWebsiteId').value = w.id;
+    document.getElementById('websiteDomain').value = w.domain || '';
+    document.getElementById('websiteName').value = w.name || '';
+    document.getElementById('websiteHomepage').value = w.homepage || '';
+    document.getElementById('websiteNote').value = w.note || '';
+    document.getElementById('websiteModal').style.display = 'flex';
+}
+
+function closeWebsiteModal() {
+    document.getElementById('websiteModal').style.display = 'none';
+}
+
+function saveWebsite() {
+    var id = document.getElementById('editWebsiteId').value;
+    var data = {
+        domain: document.getElementById('websiteDomain').value.trim(),
+        name: document.getElementById('websiteName').value.trim(),
+        homepage: document.getElementById('websiteHomepage').value.trim(),
+        note: document.getElementById('websiteNote').value.trim()
+    };
+    if (!data.domain) { toast('域名不能为空', 'error'); return; }
+    var promise = id ? api('PUT', '/api/websites/' + id, data) : api('POST', '/api/websites', data);
+    promise.then(function(res) {
+        if (res.ok) { closeWebsiteModal(); toast(id ? '已更新' : '已添加', 'success'); loadWebsites(); }
+        else toast('保存失败: ' + res.error, 'error');
+    });
+}
+
+function deleteWebsite(id) {
+    if (!confirm('确定删除这个来源网站吗？')) return;
+    api('DELETE', '/api/websites/' + id).then(function(res) {
+        if (res.ok) { toast('已删除', 'info'); loadWebsites(); }
+        else toast('删除失败: ' + res.error, 'error');
+    });
+}
+
+
+/* ====== 分页组件 ====== */
+function renderPagination(cur, totalPages, containerId, callback) {
+    var el = document.getElementById(containerId);
+    if (totalPages <= 1) { el.innerHTML = ''; return; }
+    var html = '';
+    html += '<button' + (cur<=1?' disabled':'') + ' onclick="'+callback.name+'('+(cur-1)+')">&laquo;</button>';
+    var start=Math.max(1,cur-2),end=Math.min(totalPages,cur+2);
+    if(start>1){html+='<button onclick="'+callback.name+'(1)">1</button>';if(start>2)html+='<span class="page-info">...</span>';}
+    for(var i=start;i<=end;i++){html+='<button'+(i===cur?' class="active"':'')+' onclick="'+callback.name+'('+i+')">'+i+'</button>';}
+    if(end<totalPages){if(end<totalPages-1)html+='<span class="page-info">...</span>';html+='<button onclick="'+callback.name+'('+totalPages+')">'+totalPages+'</button>';}
+    html += '<button'+(cur>=totalPages?' disabled':'')+' onclick="'+callback.name+'('+(cur+1)+')">&raquo;</button>';
+    html += '<span class="page-info">'+cur+' / '+totalPages+' \u9875</span>';
+    el.innerHTML = html;
+}
+
+
+/* ====== Tab 切换 ====== */
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.source-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById('searchPanel').style.display = tabId === 'search' ? 'block' : 'none';
+    if (tabId === 'sources') {
+        document.getElementById('sourcePanel').classList.add('active');
+        document.querySelector('[data-tab="sources"]').classList.add('active');
+        loadSources();
+    } else if (tabId === 'websites') {
+        if (!API_MODE) {
+            alert('\u3010\u6570\u636e\u6765\u6e90\u7f51\u7ad9\u3011\u9700\u8981\u540e\u7aefAPI\u652f\u6301\n\n\u8bf7\u901a\u8fc7\u300c\u542f\u52a8\u67e5\u8be2\u7cfb\u7edf.vbs\u300d\u542f\u52a8\uff0c\n\u6216\u8005\u624b\u52a8\u8fd0\u884c python scripts/manage_api.py');
+            return;
+        }
+        document.getElementById('websitePanel').classList.add('active');
+        document.querySelector('[data-tab="websites"]').classList.add('active');
+        loadWebsites();
+    } else if (tabId === 'manage') {
+        if (!API_MODE) {
+            alert('\u3010\u6570\u636e\u7ba1\u7406\u3011\u9700\u8981\u540e\u7aefAPI\u652f\u6301\n\n\u8bf7\u901a\u8fc7\u300c\u542f\u52a8\u67e5\u8be2\u7cfb\u7edf.vbs\u300d\u542f\u52a8\uff0c\n\u6216\u8005\u624b\u52a8\u8fd0\u884c python scripts/manage_api.py');
+            return;
+        }
+        document.getElementById('managePanel').classList.add('active');
+        document.querySelector('[data-tab="manage"]').classList.add('active');
+        loadStats(); loadSourceSelect(); loadSourceTable();
+    } else {
+        document.querySelector('[data-tab="search"]').classList.add('active');
+    }
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() { switchTab(this.dataset.tab); });
+});
+
+
+/* ====== 初始化入口 ====== */
+document.getElementById('orgName').addEventListener('keydown', function(e) { if (e.key === 'Enter') doSearch(); });
+
+function initApp() {
+    // 填充基础下拉框（静态数据始终加载）
+    var regions = APP_DATA.regions || [];
+    var years = APP_DATA.years || [];
+
+    var selR = document.getElementById('region');
+    regions.forEach(function(r) { var o = document.createElement('option'); o.value = r; o.textContent = r; selR.appendChild(o); });
+
+    var selY = document.getElementById('year');
+    years.forEach(function(y) { var o = document.createElement('option'); o.value = y; o.textContent = y; selY.appendChild(o); });
+
+    var info = APP_DATA.info || {};
+    var el = document.getElementById('updateInfo');
+    if (el) el.innerHTML = '<span>&#128202; ' + (info.dedup_count||0).toLocaleString() + ' 条记录</span><span>&#128196; 源文件: ' + (info.source_count||0) + '</span>';
+
+    // 检测API模式
+    showAPIBadge(false); // 先显示检测中
+    detectAPIMode(function(online, statsData) {
+        showAPIBadge(online);
+        document.getElementById('appLoading').style.display = 'none';
+        document.getElementById('mainContainer').style.display = 'block';
+
+        if (online) {
+            // API在线：用实时统计数据覆盖静态信息
+            if (statsData && statsData.data) {
+                var sd = statsData.data;
+                document.getElementById('updateInfo').innerHTML =
+                    '<span>&#128202; ' + (sd.total_records||0).toLocaleString() + ' 条记录</span><span>&#128196; 源文件: ' + (sd.total_sources||0) + '</span><span>&#128340; 更新: ' + (sd.db_updated_at ? sd.db_updated_at.split(' ')[0] : '-') + '</span>';
+            }
+            // 自动加载数据管理所需的数据
+            loadSourceSelect();
+        }
+    });
+}
+
+initApp();
+</script>
+</body>
+</html>

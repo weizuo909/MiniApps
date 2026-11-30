@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>assets\app.ico</ApplicationIcon>
+    <AssemblyName>OCR智能识别</AssemblyName>
+    <RootNamespace>OcrMiniApp</RootNamespace>
+    <Product>中翰OCR智能识别</Product>
+    <Company>中翰天道执业工作台</Company>
+    <Description>批量识别 PDF/图片，导出 Word（表格+原件超链接），支持资源管理器多选右键</Description>
+    <Version>1.5.2</Version>
+    <LangVersion>latest</LangVersion>
+    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.11" />
+    <PackageReference Include="Aspose.OCR" Version="26.5.0" />
+    <PackageReference Include="Aspose.Words" Version="26.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
