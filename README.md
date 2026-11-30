@@ -46,3 +46,7 @@
 ## 许可
 
 本索引和集合的自有脚本使用 [MIT 许可证](LICENSE)。各工具以独立仓库中的许可为准。WiFi速传保留 KDE Connect 上游许可证及 SPDX 标识。
+
+## 社区友链
+
+[LINUX DO](https://linux.do/)
