@@ -14,3 +14,14 @@ publish/
 !/_rebuild_all.log
 .env
 .env.*
+
+# Optional local clones for the legacy collection build script
+/Codex Pet 安装器/
+/Excel底色清除工具/
+/Excel表合并/
+/OCR智能识别/
+/PromptBook Studio/
+/TradingView/
+/WiFi速传/
+/Windows更新卫士/
+/版权钢印/

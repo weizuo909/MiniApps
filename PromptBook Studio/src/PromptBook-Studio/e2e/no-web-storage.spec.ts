@@ -1,2 +1,0 @@
-import {expect,test} from '@playwright/test';
-test('app shell does not write browser business storage',async({page})=>{await page.goto('/qa-preview.html');const keys=await page.evaluate(()=>({ls:(()=>{try{return window.localStorage.length}catch{return -1}})(),ss:(()=>{try{return window.sessionStorage.length}catch{return -1}})()}));expect(keys.ls).toBeLessThanOrEqual(0);expect(keys.ss).toBeLessThanOrEqual(0);await expect(page.locator('html')).toBeVisible()});
