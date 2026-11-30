@@ -1,6 +1,0 @@
-{
-  "name": "图片批量转 PDF",
-  "operation_id": "images_to_pdf",
-  "icon_name": "images_to_pdf.png",
-  "description": "按列表顺序把多张图片合并为 PDF。"
-}
